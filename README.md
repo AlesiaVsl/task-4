@@ -1,27 +1,44 @@
-# Sales Dashboard (task-4)
+# Sales Dashboard
 
-A static BI-style dashboard that processes bookstore datasets (orders, users, books) and generates a visual HTML report with key business metrics.
+This is a Python script that analyzes bookstore data and generates an HTML dashboard.
+It reads the raw data (orders, users, and books) from the `data/` folder, cleans it, calculates metrics, and creates an `index.html` file.
 
-## Features & Metrics
-- **Top 5 days** by revenue
-- **Unique users count** (with alias reconciliation)
-- **Unique authors count**
-- **Most popular author** by copies sold
-- **Best buyer** profile and total spent
-- **Daily revenue** interactive line chart (Plotly)
+## How to run
 
-## Quick Start
-
+First, create a virtual environment and install the required libraries:
 
 ```bash
 python -m venv .venv
 
-# Activate on Windows:
+# On Windows:
 .venv\Scripts\activate
-# Activate on Mac/Linux:
+# On Mac/Linux:
 source .venv/bin/activate
 
 pip install pandas pyyaml pyarrow jinja2 plotly
 ```
 
+Then run the main script:
 
+```bash
+python build.py
+```
+
+After the script finishes, open the `dist/index.html` file in your browser to see the dashboard.
+
+## Metrics
+
+The dashboard calculates and shows:
+1. Top 5 days by revenue
+2. Number of unique users (we merge users with the same details)
+3. Number of unique authors
+4. Most popular author by copies sold
+5. Best buyer and their total spent
+6. Daily revenue chart (using Plotly)
+
+## Project Structure
+
+- `build.py` - main script to run the project
+- `pipeline/` - contains python files to load data, clean it, and calculate the metrics
+- `templates/dashboard.html` - HTML template for the dashboard
+- `data/` - folders with the datasets
