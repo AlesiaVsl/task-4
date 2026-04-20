@@ -12,7 +12,7 @@ A static BI-style dashboard that processes bookstore datasets (orders, users, bo
 
 ## Quick Start
 
-### 1. Install dependencies
+
 ```bash
 python -m venv .venv
 
@@ -24,9 +24,4 @@ source .venv/bin/activate
 pip install pandas pyyaml pyarrow jinja2 plotly
 ```
 
-### 2. Build the dashboard
-```bash
-python build.py
-```
 
-After running the command, open the generated `dist/index.html` file in any web browser to view the dashboard!
